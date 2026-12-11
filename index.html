@@ -7,7 +7,7 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
 body{background:#0b0b1a;color:white}
-.top{background:#0b2a4a;padding:12px 20px;display:flex;justify-content:space-between;font-size:12px;letter-spacing:1px}
+.top{background:linear-gradient(90deg,#6d28d9,#2563eb);color:white;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;text-align:center;padding:14px 10px;font-weight:bold;font-size:18px;line-height:1.3;word-wrap:break-word;border-radius:0 0 14px 14px}
 .top b{color:#ffcc33}
 .poster-wrap{width:calc(100% - 32px);max-width:768px;margin:16px auto;padding:8px;background:#ffffff;border:1.5px solid #e5e7eb;border-radius:18px;box-shadow:0 4px 20px rgba(0,0,0,.08);overflow:hidden}
 .poster{width:100%;height:auto;display:block;object-fit:contain;border-radius:12px}
@@ -21,7 +21,7 @@ body{background:#0b0b1a;color:white}
 .card h2{font-size:18px;border-left:4px solid #ffcc33;padding-left:10px;margin-bottom:12px}
 .card p,.card li{font-size:14px;line-height:1.7;color:#c8c8dd}
 .card ul{padding-left:18px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .lomba{background:rgba(255,255,255,.05);border-radius:14px;padding:16px}
 .lomba b{display:block}
 .lomba p{font-size:13px}
@@ -40,12 +40,38 @@ iframe{width:100%;height:750px;border:none;border-radius:14px}
 
 <!-- POSTER 1 -->
 <div class="poster-wrap">
-<img class="poster" src="https://i.postimg.cc/02c8PT7b/IMG-20261210-WA0147.jpg" alt="Poster Classmeet">
+<img class="poster" src="poster.jpg" alt="Poster Classmeet">
 </div>
 
+<div id="countdownClassmeet" style="text-align:center;background:#111827;color:white;padding:12px;border-radius:12px;margin:12px 0;font-weight:bold">
+  Loading...
+</div>
+  
 <div class="container">
 <a class="btn btn-yellow" href="#daftar">DAFTAR SEKARANG ↓</a>
+<div style="background:#1e293b;color:white;padding:14px;border-radius:12px;margin:12px 0">
+  <h3 style="text-align:center;margin:0 0 10px">❓ TANYA JAWAB</h3>
 
+  <details style="margin-bottom:8px">
+    <summary style="cursor:pointer;font-weight:bold">💰 Bayarnya gimana?</summary>
+    <p style="margin:6px 0 0">Kelas 10 & 12 50k Kelas 11 60k yg di satuin patungan aja!</p>
+  </details>
+
+  <details style="margin-bottom:8px">
+    <summary style="cursor:pointer;font-weight:bold">👥 1 tim berapa orang?</summary>
+    <p style="margin:6px 0 0">ML: perjurusan. diskusikan timmu! FF: 4 orang. Badminton: 1 orang. Tebak Kata: 5 orang.</p>
+  </details>
+
+  <details style="margin-bottom:8px">
+    <summary style="cursor:pointer;font-weight:bold">⏰ Kalo telat gimana?</summary>
+    <p style="margin:6px 0 0">Telat 10 menit = langsung didiskualifikasi. Jadi datang jam 07:00 ya!</p>
+  </details>
+
+  <details>
+    <summary style="cursor:pointer;font-weight:bold">🎮 Boleh bawa pemain luar kelas?</summary>
+    <p style="margin:6px 0 0">Ga boleh, harus 1 kelas. Kalo ketahuan, langsung gugur.</p>
+  </details>
+</div>
 <div class="card">
 <h2>📍 Lokasi Lomba</h2>
 <p><b>E-Sport (Free Fire & Mobile Legend):</b> Di Ruangan<br><b>Badminton & Tebak Kata:</b> Di Lapangan<br>SMK Putra Pelita Tenjolaya<br><b>Tanggal:</b> 16 - 17 Desember 2026</p>
@@ -53,7 +79,7 @@ iframe{width:100%;height:750px;border:none;border-radius:14px}
 
 <div class="card">
 <h2>🏆 Cabang Lomba</h2>
-<div class="grid">
+<div class="grid" style="display:grid !important;grid-template-columns:1fr 1fr !important;gap:10px">
 <div class="lomba"><b>🎮 Mobile Legends</b><p>1 tim 5 orang. Sistem kompetisi sesuai ketentuan panitia.</p></div>
 <div class="lomba"><b>🔥 Free Fire</b><p>Map: Bermuda / Purgatory / Kalahari. Mode Squad (4 orang). Battle Royale poin kill + placement.</p></div>
 <div class="lomba"><b>🏸 Badminton</b><p>Tunggal (1 vs 1). Sistem gugur sampai final.</p></div>
@@ -98,7 +124,7 @@ iframe{width:100%;height:750px;border:none;border-radius:14px}
 </div>
 
 <div class="poster-wrap">
-<img class="poster" src="https://i.postimg.cc/dVbgY6NG/IMG-20261210-WA0146.jpg" alt="Pamflet Peraturan">
+<img class="poster" src="pamflet.jpg" alt="Pamflet Peraturan">
 </div>
 
 <div class="container">
@@ -114,5 +140,25 @@ iframe{width:100%;height:750px;border:none;border-radius:14px}
 
 <div class="footer">Panitia Classmeet 2026<br>SMK Putra Pelita Tenjolaya • Tenjolaya<br>Siapkan Tim Mu . Main Sportif . Jadilah Juara</div>
 
+  <script>
+function updateCountdown(){
+  let target = new Date("2026-12-16T07:00:00");
+  let sekarang = new Date();
+  let selisih = target - sekarang;
+  let el = document.getElementById('countdownClassmeet');
+  if(selisih <= 0){
+    el.textContent = "🔥 CLASSMEET UDAH DIMULAI! GAS KE SEKOLAH!";
+    return;
+  }
+  let hari = Math.floor(selisih / (1000*60*60*24));
+  let jam = Math.floor((selisih % (1000*60*60*24)) / (1000*60*60));
+  let menit = Math.floor((selisih % (1000*60*60)) / (1000*60));
+  let detik = Math.floor((selisih % (1000*60)) / 1000);
+  el.textContent = "⏳ SISA " + hari + " HARI " + jam + " JAM " + menit + " MENIT " + detik + " DETIK LAGI!";
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+  </script>
+  
 </body>
 </html>
